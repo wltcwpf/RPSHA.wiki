@@ -1,11 +1,31 @@
 This section talks about a few useful utility functions. 
 
 #### ```Deagg_to_MR_Hazd()```
-This function calculates magnitude/distance hazard distribution for a given event. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
-Example code to construct ```Sitelist``` input dataframe is:
+This function calculates magnitude/distance hazard distribution from a deaggregation result dataframe. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
+Example code to run this function:
 ```r
+# read deaggregation result from an example CSV file
+Deagg_df <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
+# run calculation
+MR_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df) # for both magnitude and distance hazard distributions
+head(MR_Hazd)
+M_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df, R_distance = NULL) # for only magnitude hazard distribution
+head(M_Hazd)
+```
+
+#### ```Event_to_MR_Hazd()```
+This function calculates magnitude/distance hazard distribution for a given event. (Use ```?Event_to_MR_Hazd``` command in R to check out the detailed function help page). 
+Example code to run this function:
+```r
+# construct Sitelist (the Rjb is from the 1st event in EventSet)
 SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/SiteTable.csv')
 EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
 Sitelist <- SiteTable[c('SiteName', 'Vs30', 'z1')]
 Sitelist$Rjb <- as.numeric(EventSet[1, -c(1:4)])
+head(Sitelist)
+# calculate MR_Hazd, the target the magnitude/distance hazard distributions
+Deagg_df <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
+MR_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df) # for both magnitude and distance hazard distributions
+# run calculation
+
 ```
