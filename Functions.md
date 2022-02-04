@@ -30,6 +30,13 @@ region <- 1
 # calculate MR_Hazd, the target the magnitude/distance hazard distributions
 Deagg_df <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
 MR_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df) # for both magnitude and distance hazard distributions
+M_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df, R_distance = NULL) # for only magnitude hazard distribution
+R_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df, Magnitude = NULL) # for only magnitude hazard distribution
 # run calculation
-Event_to_MR_Hazd(MR_Hazd = MR_Hazd, Mag = Mag, Fault_type = Fault_type, region = region, Sitelist = Sitelist, distribution = 'cdf')
+event_MR_Hazd <- Event_to_MR_Hazd(MR_Hazd = MR_Hazd, Mag = Mag, AnnualOccurrenceRate = AnnualOccurrenceRate, Fault_type = Fault_type, region = 1, Sitelist = Sitelist, distribution = 'cdf')
+head(event_MR_Hazd)
+event_M_Hazd <- Event_to_MR_Hazd(MR_Hazd = M_Hazd, Mag = Mag, AnnualOccurrenceRate = AnnualOccurrenceRate, Fault_type = Fault_type, region = 1, Sitelist = Sitelist, distribution = 'cdf')
+head(event_M_Hazd)
+event_R_Hazd <- Event_to_MR_Hazd(MR_Hazd = R_Hazd, Mag = Mag, AnnualOccurrenceRate = AnnualOccurrenceRate, Fault_type = Fault_type, region = 1, Sitelist = Sitelist, distribution = 'cdf')
+head(event_R_Hazd)
 ```
