@@ -24,6 +24,7 @@ Sitelist <- SiteTable[c('SiteName', 'Vs30', 'z1')]
 Sitelist$Rjb <- as.numeric(EventSet[1, -c(1:4)])
 head(Sitelist)
 Mag <- EventSet$Magnitude[1]
+AnnualOccurrenceRate <- EventSet$AnnualOccurrenceRate[1]
 Fault_type <- ifelse(EventSet$Fault_type[1] == 'R', 3, ifelse(EventSet$Fault_type[1] == 'N', 2, ifelse(EventSet$Fault_type[1] == 'SS', 1, 0)))
 region <- 1
 # calculate MR_Hazd, the target the magnitude/distance hazard distributions
