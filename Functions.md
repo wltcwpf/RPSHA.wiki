@@ -2,6 +2,7 @@ This section talks about a few useful utility functions.
 
 #### ```Haz_calc()```
 This function conducts PSHA using UCERF3 source models at a given site. (Use ```?Haz_calc``` command in R to check out the detailed function help page). 
+
 Example code to run this function:
 ```r
 # run PSHA at a given site for three IMs at the default IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
