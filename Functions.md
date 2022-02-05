@@ -13,6 +13,7 @@ Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 
 
 #### ```Deagg_to_MR_Hazd()```
 This function calculates magnitude/distance hazard distribution from a deaggregation result dataframe. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
+
 Example code to run this function:
 ```r
 # read deaggregation result from an example CSV file
@@ -26,6 +27,7 @@ head(M_Hazd)
 
 #### ```Event_to_MR_Hazd()```
 This function calculates magnitude/distance hazard distribution for a given event. (Use ```?Event_to_MR_Hazd``` command in R to check out the detailed function help page). 
+
 Example code to run this function:
 ```r
 # construct Sitelist (the Rjb is from the 1st event in EventSet)
