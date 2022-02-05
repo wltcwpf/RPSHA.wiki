@@ -1,5 +1,15 @@
 This section talks about a few useful utility functions. 
 
+#### ```Haz_calc()```
+This function conducts PSHA using UCERF3 source models at a given site. (Use ```?Haz_calc``` command in R to check out the detailed function help page). 
+Example code to run this function:
+```r
+# run PSHA at a given site for three IMs at the default IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
+Haz_calc(slat = 36.1, slon = -118.1, Vs30 = 350, z1 = -999, periods = c(-1, 0.01, 5), output_dir = '~/Desktop/RPSHA')
+# run PSHA at a given site for three IMs at the user-defined IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
+Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 5), IM_mat = rbind(c(0.001, 0.0016), c(0.001, 0.0016), c(0.001, 0.0016)), site_name = 'Site2', output_dir = '~/Desktop/RPSHA')
+```
+
 #### ```Deagg_to_MR_Hazd()```
 This function calculates magnitude/distance hazard distribution from a deaggregation result dataframe. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
 Example code to run this function:
