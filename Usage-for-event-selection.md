@@ -49,7 +49,7 @@ SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RP
 EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
 
 # calculate hazard matrix 
-X_haz <- events_hazmat_calc(Y_haz = Y_haz, EventSet = EventSet, SiteTable = SiteTable)
+X_haz <- events_hazmat_calc(Y_haz = y_haz, EventSet = EventSet, SiteTable = SiteTable)
 
 # run event selection
 res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]), target_num = 50) # select 50 events out of 6879 considered events
@@ -73,25 +73,43 @@ The example codes are shown below:
 ```r
 # read files
 y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Haz.csv')
+y <- y_haz$AnnualExceedanceRate
 X_haz <- read.csv(path_to_X_haz.csv)  # if pre-calcualted 
 SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/SiteTable.csv')
 EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
 
 # read disaggregation file, which contains ReturnPeriod, AnnualExceedanceRate, IM_level, IM_type, SiteName, R_distance, Magnitude, HazardContribution, and Epsilon_bar (no need for event selection)
-Y_Deagg <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
+y_Deagg <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
 
+# calculate hazard matrix (if not pre-calculated)
+X_haz <- events_hazmat_calc(Y_haz = y_haz, EventSet = EventSet, SiteTable = SiteTable)
 
+# develop Y MR hazard distributions
+y_MR_hazd <- Deagg_to_MR_Hazd(Deagg_df = y_Deagg)
+y <- c(y, y_MR_hazd$Hazd)
 
-
-# y_haz has four columns: IM_type, IM_level, SiteName, and AnnualExceedanceRate
-y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_E3&export=download') 
-
-# X_haz has the first three columns (IM_type, IM_level, and SiteName) and is followed by 6876 columns (each column is the produced hazard by each considered event). 
-# you need to download the file from "https://drive.google.com/file/d/1b_vxrXVSW4h0u_hzcrLif6CvQthj2ZO1/view?usp=sharing" as it is too large to be allowed directly reading from Goolge cloud
-X_haz <- read.csv(path_to_X_haz.csv) 
+# develop X MR hazard distributions from each event in EventSet
+X_MR <- matrix(data = 0, nrow = nrow(y_MR_hazd), ncol = nrow(EventSet))
+running_percentages <- round(quantile(seq(1, nrow(EventSet)), probs = seq(0, 1, 0.01)))
+for (i in 1:nrow(EventSet)) {
+  Fault_type <- ifelse(EventSet$Fault_type[i] == 'R', 3, 
+                       ifelse(EventSet$Fault_type[i] == 'N', 2, 
+                              ifelse(EventSet$Fault_type[i] == 'SS', 1, 0)))
+  Sitelist <- SiteTable[c('SiteName', 'Vs30', 'z1')]
+  Sitelist$Rjb <- as.numeric(EventSet[i, -c(1:4)])
+  tmp_event_MR <- Event_to_MR_Hazd(MR_Hazd = y_MR_hazd, Mag = EventSet$Magnitude[i], 
+                                   AnnualOccurrenceRate = EventSet$AnnualOccurrenceRate[i], 
+                                   Fault_type = Fault_type, region = 1, Sitelist = Sitelist)
+  X_MR[, i] <- tmp_event_MR$Hazd_event
+  if (i %in% running_percentages) {
+    print(paste0('The calculation is completed by ', 
+                 names(running_percentages)[which(running_percentages == i)]))
+  }
+}
+X <- rbind(X_haz[,-c(1:3)], X_MR)
 
 # run event selection
-res <- event_selection(Y= y_haz[,4], X = X_haz[,-c(1:3)], target_num = 50) # select 50 events out of 6879 considered events
+res <- event_selection(Y = as.matrix(y), X = as.matrix(X), target_num = 50) # select 50 events out of 6879 considered events
 ```
 
 
