@@ -1,7 +1,12 @@
-This section uses four examples to illustrate the utilization of the _**RPSHA**_ package for event selection. The four examples describe four usage cases. 
+This section uses four examples to illustrate the utilization of the _**RPSHA**_ package for event selection. The four examples describe four usage cases where users need to prepare different types of input files.
 
 ### Case 1 (no MR hazards)
-In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. Then they can simply run the following command: 
+In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. 
+#### Input files: 
+1, target hazard file for _y_;
+2, hazard matrix file for _X_.
+
+Then they can simply run the following command: 
 ```r
 # read example external y and X from a shared Google drive
 
@@ -43,7 +48,9 @@ res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]),
 
 
 ### Case 3 (MR hazards)
-In this case, users calculate target hazard _y_ and hazard matrix _X_ externally. Additionally, they would also like to preserve magnitude/distance hazard distributions. The package provides functions for constructing the target magnitude/distance hazard distribution for _y_ and the magnitude/distance hazard distribution matrix from each event for _X_. The example codes are shown below: 
+In this case, users would like to preserve the magnitude/distance hazard distribution, however, they 
+
+calculate target hazard _y_ and hazard matrix _X_ externally. Additionally, they would also like to preserve magnitude/distance hazard distributions. The package provides functions for constructing the target magnitude/distance hazard distribution for _y_ and the magnitude/distance hazard distribution matrix from each event for _X_. The example codes are shown below: 
 ```r
 # read example external y and X from a shared Google drive
 
