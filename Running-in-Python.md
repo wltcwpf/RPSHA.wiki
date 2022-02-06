@@ -47,8 +47,3 @@ RPSHA = importr("RPSHA")
 
 To learn more about ```rpy2```, please check out its [official documentation](https://rpy2.github.io/doc/v3.3.x/html/index.html). 
 
-
-
-### Before: [Functions](https://github.com/wltcwpf/RCTC/wiki/Functions) 
-
-### Home: [Home](https://github.com/wltcwpf/RCTC/wiki)
