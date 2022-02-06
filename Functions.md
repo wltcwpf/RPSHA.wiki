@@ -11,6 +11,9 @@ Haz_calc(slat = 36.1, slon = -118.1, Vs30 = 350, z1 = -999, periods = c(-1, 0.01
 Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 5), IM_mat = rbind(c(0.001, 0.0016), c(0.001, 0.0016), c(0.001, 0.0016)), site_name = 'Site2', output_dir = '~/Desktop/RPSHA')
 ```
 
+#### ```event_selection()```
+This function takes the inputs of developed target hazard _y_ and hazard matrix produced by each considered event _X_ and implements LASSO regression to conduct event selection. (Use ```?event_selection``` command in R to check out the detailed function help page). Please check out [Usage](https://github.com/wltcwpf/RPSHA/wiki/Usage-for-event-selection) page for examples. 
+
 #### ```Deagg_to_MR_Hazd()```
 This function calculates magnitude/distance hazard distribution from a deaggregation result dataframe. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
 
