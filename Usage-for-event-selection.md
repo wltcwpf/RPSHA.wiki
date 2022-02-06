@@ -5,7 +5,7 @@ In this case, we assume that users don't consider magnitude/distance hazard dist
 #### Input files: 
 **1**, target hazard file for _y_
 
-**2**, hazard matrix file for _X_.
+**2**, hazard matrix file for _X_
 
 Then they can simply run the following command: 
 ```r
@@ -28,7 +28,15 @@ res$mse
 
 
 ### Case 2 (no MR hazards)
-In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. The example code, in this case, is shown below:
+In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. 
+#### Input files: 
+**1**, target hazard file for _y_
+
+**2**, site table file
+
+**3**, event set file
+
+The example code, in this case, is shown below:
 ```r
 # read y_haz from a Github repository, which has four columns: IM_type, IM_level, SiteName, and AnnualExceedanceRate
 y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Haz.csv')
