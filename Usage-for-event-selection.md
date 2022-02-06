@@ -9,8 +9,6 @@ In this case, we assume that users don't consider magnitude/distance hazard dist
 
 Then they can simply run the following command: 
 ```r
-# read example external y and X from a shared Google drive
-
 # y_haz has four columns: IM_type, IM_level, SiteName, and AnnualExceedanceRate
 y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_E3&export=download') 
 
