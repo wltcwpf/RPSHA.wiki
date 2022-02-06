@@ -4,6 +4,8 @@ _**RPSHA**_ is an R package that was developed to conduct regional probabilistic
 
 
 ### Overview
+* [Usage for event selection](https://github.com/wltcwpf/RPSHA/wiki/Functions)
+
 * [Functions](https://github.com/wltcwpf/RPSHA/wiki/Functions)
 
 * [Running in Python](https://github.com/wltcwpf/RPSHA/wiki/Running-in-Python)
