@@ -1,4 +1,4 @@
-This section uses four examples to illustrate the utilization of the _**RPSHA**_ package for event selection. The four examples describe four usage cases where users need to prepare different types of input files.
+This section uses four examples to illustrate the utilization of the _**RPSHA**_ package for event selection. The three examples describe three usage cases where users need to prepare different types of input files.
 
 ### Case 1 (no MR hazards)
 In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. 
@@ -57,11 +57,31 @@ res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]),
 
 
 ### Case 3 (MR hazards)
-In this case, users would like to preserve the magnitude/distance hazard distribution, however, they 
+In this case, users would like to preserve the magnitude/distance hazard distributions and recover the hazards when selecting subset events. Then a few additional codes and files are needed to construct the magnitude/distance hazard distributions. Since the magnitude/distance hazard distributions are in a similar manner as disaggregation, thus, the disaggregation results are necessary.
+#### Input files: 
+**1**, target hazard file for _y_
 
-calculate target hazard _y_ and hazard matrix _X_ externally. Additionally, they would also like to preserve magnitude/distance hazard distributions. The package provides functions for constructing the target magnitude/distance hazard distribution for _y_ and the magnitude/distance hazard distribution matrix from each event for _X_. The example codes are shown below: 
+**2**, hazard matrix file for _X_ (optional if it has been pre-calculated)
+
+**3**, disaggregation results file 
+
+**4**, site table file
+
+**5**, event set file
+
+The example codes are shown below: 
 ```r
-# read example external y and X from a shared Google drive
+# read files
+y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Haz.csv')
+X_haz <- read.csv(path_to_X_haz.csv)  # if pre-calcualted 
+SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/SiteTable.csv')
+EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
+
+# read disaggregation file, which contains ReturnPeriod, AnnualExceedanceRate, IM_level, IM_type, SiteName, R_distance, Magnitude, HazardContribution, and Epsilon_bar (no need for event selection)
+Y_Deagg <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
+
+
+
 
 # y_haz has four columns: IM_type, IM_level, SiteName, and AnnualExceedanceRate
 y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_E3&export=download') 
@@ -73,8 +93,5 @@ X_haz <- read.csv(path_to_X_haz.csv)
 # run event selection
 res <- event_selection(Y= y_haz[,4], X = X_haz[,-c(1:3)], target_num = 50) # select 50 events out of 6879 considered events
 ```
-
-### Case 4 (MR hazards)
-In this case, users only receive the PSHA results (target hazard curves and disaggregations) from typical PSHA software and would like to conduct event selection with magnitude/distance hazard distribution consideration. The example codes are shown below: 
 
 
