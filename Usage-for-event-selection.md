@@ -1,7 +1,7 @@
 This section uses four examples to illustrate the utilization of the _**RPSHA**_ package for event selection. The four examples describe four usage cases. 
 
 ### Case 1 (no MR hazards)
-In this case, we assume that users don't consider magnitude/distance hazard distribution but just want to recover the target hazards. We also assume that the users have _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. Then they can simply run the following command: 
+In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. Then they can simply run the following command: 
 ```r
 # read example external y and X from a shared Google drive
 
