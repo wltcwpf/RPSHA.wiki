@@ -7,7 +7,8 @@ In this example, we assume that users don't care about magnitude/distance hazard
 # y_haz has four columns: IM_type, IM_level, SiteName, and AnnualExceedanceRate
 y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_E3&export=download') 
 # X_haz has the first three columns (IM_type, IM_level, and SiteName) and is followed by 6876 columns (each column is the produced hazard by each considered event). 
-X_haz <- read.csv(path_to_X_haz.csv) # you need to download the file from "https://drive.google.com/file/d/1b_vxrXVSW4h0u_hzcrLif6CvQthj2ZO1/view?usp=sharing" as it is too large to be allowed directly read from cloud
+# you need to download the file from "https://drive.google.com/file/d/1b_vxrXVSW4h0u_hzcrLif6CvQthj2ZO1/view?usp=sharing" as it is too large to be allowed directly read from cloud
+X_haz <- read.csv(path_to_X_haz.csv) 
 # run event selection
 res <- event_selection(Y= y_haz[,4], X = X_haz[,-c(1:3)], target_num = 50) # select 50 events out of 6879 considered events
 ```
