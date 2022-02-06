@@ -13,7 +13,7 @@ y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_
 X_haz <- read.csv(path_to_X_haz.csv) 
 
 # run event selection
-res <- event_selection(Y= y_haz[,4], X = X_haz[,-c(1:3)], target_num = 50) # select 50 events out of 6879 considered events
+res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]), target_num = 50) # select 50 events out of 6879 considered events
 ```
 
 
