@@ -2,7 +2,7 @@ This section uses three examples to illustrate the utilization of the _**RPSHA**
 
 ### Case 1 (no MR hazards)
 In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. 
-#### Input files: 
+#### Input files 
 **1**, target hazard file for _y_
 
 **2**, hazard matrix file for _X_
@@ -27,7 +27,7 @@ res$mse
 
 ### Case 2 (no MR hazards)
 In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. 
-#### Input files: 
+#### Input files
 **1**, target hazard file for _y_
 
 **2**, site table file
@@ -56,7 +56,7 @@ res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]),
 
 ### Case 3 (MR hazards)
 In this case, users would like to preserve the magnitude/distance hazard distributions and recover the hazards when selecting subset events. Then a few additional codes and files are needed to construct the magnitude/distance hazard distributions. Since the magnitude/distance hazard distributions are in a similar manner as disaggregation, thus, the disaggregation results are necessary.
-#### Input files: 
+#### Input files
 **1**, target hazard file for _y_
 
 **2**, hazard matrix file for _X_ (optional if it has been pre-calculated)
