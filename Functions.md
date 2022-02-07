@@ -57,4 +57,4 @@ event_R_Hazd <- Event_to_MR_Hazd(MR_Hazd = R_Hazd, Mag = Mag, AnnualOccurrenceRa
 head(event_R_Hazd)
 ```
 
-
+#### ```event_haz_calc()```
