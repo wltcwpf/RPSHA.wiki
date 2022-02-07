@@ -56,3 +56,6 @@ head(event_M_Hazd)
 event_R_Hazd <- Event_to_MR_Hazd(MR_Hazd = R_Hazd, Mag = Mag, AnnualOccurrenceRate = AnnualOccurrenceRate, Fault_type = Fault_type, region = 1, Sitelist = Sitelist, distribution = 'cdf')
 head(event_R_Hazd)
 ```
+
+
+[Home](https://github.com/wltcwpf/RPSHA/wiki/Home)
