@@ -58,5 +58,3 @@ head(event_R_Hazd)
 ```
 
 
-### Home page
-* [Home](https://github.com/wltcwpf/RPSHA/wiki/Home)
