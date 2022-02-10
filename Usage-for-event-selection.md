@@ -2,9 +2,11 @@ This section first briefly describes our proposed method for event selection and
 
 
 ### Basics of methodology 
-The event selection is a typical variable selection (or reduction) problem, where the variables (or predictors) are considered events. [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179)
+The event selection is a typical variable selection (or reduction) problem, where the variables (or predictors) are considered events. [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) proposed a mixed-integer linear optimization method for event selection. The only issue with the method is that it is not computationally efficient. It could take up to hours to select a manageable number of events from thousands of considered events for a region with 169 sites and six return periods and only one single intensity measure (IM). The running time would be a big bottleneck for a larger region, multi-IMs (select events to match multi-IMs simultaneously), and with more constraints (e.g., the selected events should also preserve the original magntiude and/or distance hazard distributions, etc.). 
 
- A widely used method for variable selection is lasso (least absolute shrinkage and selection operator
+We model event selection differently and convert it to a regression problem. And then we propose to use [LASSO](https://www.jstor.org/stable/2346178) (Least Absolute Shrinkage and Selection Operator) to more efficiently to select subset events. 
+
+
 
 
 
