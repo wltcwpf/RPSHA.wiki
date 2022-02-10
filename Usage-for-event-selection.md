@@ -1,6 +1,12 @@
-This section uses three examples to illustrate the utilization of the _**RPSHA**_ package for event selection. The three examples describe three usage cases where users need to prepare different types of input files.
+This section first briefly describes our proposed method for event selection and then uses three examples to illustrate the utilization of the _**RPSHA**_ package to conduct event selection. The three examples describe three usage cases where users need to prepare different types of input files.
 
-### Case 1 (no MR hazards)
+
+### Basics of methodology 
+The event selection is a typical variable selection problem. A widely used method for variable selection is lasso (least absolute shrinkage and selection operator
+
+
+
+### Usage case 1 (users specify _y_ and _X_)
 In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. 
 #### Input files 
 **1**, target hazard file for _y_
