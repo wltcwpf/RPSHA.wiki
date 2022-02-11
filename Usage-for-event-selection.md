@@ -20,6 +20,7 @@ where ![alpha] is a user-defined parameter. The selected events will have non-ze
 
 ![f3]
 
+Therefore, the event selection becomes quite simple: prepare _y_ and _X_ and then run LASSO. The next section will talk about different usage cases to implement LASSO to select subset events.
 
 [f1]:https://chart.apis.google.com/chart?cht=tx&chl=y=X\beta%2B\varepsilon
 [beta]:https://chart.apis.google.com/chart?cht=tx&chl=\beta
