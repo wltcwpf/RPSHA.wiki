@@ -10,7 +10,7 @@ For a typical regression, it is usually expressed by
 
 ![f1]
 
-where _y_ is the response vector and _X_ is the predictor matrix. Each column in _X_ is a prediction vector for the response vector by a single predictor. ![beta] is the weight (or usually called coefficient) for each predictor and ![eps] is the error. 
+where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. 
 
 [f1]:https://chart.apis.google.com/chart?cht=tx&chl=y=X\beta%2B\varepsilon
 [beta]:https://chart.apis.google.com/chart?cht=tx&chl=\beta
