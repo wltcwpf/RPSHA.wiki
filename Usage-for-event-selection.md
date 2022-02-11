@@ -10,19 +10,23 @@ For a typical linear regression, it is usually expressed by
 
 ![f1]
 
-where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. The length of ![beta] is the same as the number of columns (or predictors) in _X_. In linear regression, usually, we seek the best weight ![beta] for each predictor to minimize the sum of squared errors. 
+where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. The length of ![beta] is the same as the number of columns (or predictors) in _X_. In linear regression, we seek the best weight ![beta] for each predictor to minimize the sum of squared errors (or maximum likelihood).
 
-For event selection, we convert the target regional multi-IMs hazard curves (and magnitude/distance hazard distributions if they need to be preserved as well) into a long column vector for _y_, and then put the corresponding hazard curves from each considered event as a column vector in _X_. Since we need to select subset events and then find the best coefficients, the linear regression would not work. LASSO is a regularized regression that has the variable selection feature and meets our needs perfectly! LASSO also seeks the best weight ![beta] for each predictor like linear regression. The difference is that it has an additional constraint that the sum of absolute ![beta] is less than a number, 
+For event selection, we convert the target regional multi-IMs hazard curves (and magnitude/distance hazard distributions if they need to be preserved as well) into a long column vector for _y_, and then convert the corresponding hazard curves from each considered event into a column vector in _X_. Since we need to find the best coefficients and more importantly select subset events, the linear regression would not work. LASSO is a regularized regression that has the variable selection feature and meets our needs perfectly! LASSO also seeks the best weight ![beta] for each predictor like linear regression. In the meantime, it also constrains the sum of absolute ![beta] is less than a number to select events,
 
 ![f2]
 
+where ![alpha] is a user-defined parameter. The selected events will have non-zero coefficients and the unselected events will have their coefficients equal to zero. Note a smaller ![alpha] will lead to more reduction and fewer selected events. The ![beta] is interpreted as an adjusted annual occurrence rate multiplier. Please note that the non-zero ![beta] from LASSO is not necessarily positive, however, physically a rate multiplier must be positive (there is no meaning for a negative annual occurrence rate for an event). Therefore, we add an additional constraint into LASSO, 
 
-Our goal is then to solve for ![beta]. T
+![f3]
+
 
 [f1]:https://chart.apis.google.com/chart?cht=tx&chl=y=X\beta%2B\varepsilon
 [beta]:https://chart.apis.google.com/chart?cht=tx&chl=\beta
+[alpha]:https://chart.apis.google.com/chart?cht=tx&chl=\alpha
 [eps]:https://chart.apis.google.com/chart?cht=tx&chl=\varepsilon
 [f2]:https://chart.apis.google.com/chart?cht=tx&chl=\sum|\beta|%3C\alpha
+[f3]:https://chart.apis.google.com/chart?cht=tx&chl=\beta\geq0
 
 
 
