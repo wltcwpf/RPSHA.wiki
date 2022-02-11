@@ -1,7 +1,7 @@
 This section talks about a few useful utility functions. 
 
 #### ```event_selection()```
-This function takes the inputs of developed target hazard _y_ and hazard matrix produced by each considered event _X_ and implements LASSO regression to conduct event selection. (Use ```?event_selection``` command in R to check out the detailed function help page). Please check out [Usage](https://github.com/wltcwpf/RPSHA/wiki/Usage-for-event-selection) page for examples. 
+This function is one of the critical functions in the package. It takes the inputs of developed target hazard _y_ and hazard matrix produced by each considered event _X_ and implements LASSO regression to conduct event selection. (Use ```?event_selection``` command in R to check out the detailed function help page). Please check out [Usage](https://github.com/wltcwpf/RPSHA/wiki/Usage-for-event-selection) page for examples. 
 
 
 #### ```event_haz_calc()```
