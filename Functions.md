@@ -41,7 +41,7 @@ y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/
 EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
 SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/SiteTable.csv')
 # construct X hazard matrix
-X_mat <- events_hazmat_calc(Y_haz = y_haz, EvnetSet = EvnetSet, SiteTable = SiteTable)
+X_mat <- events_hazmat_calc(Y_haz = y_haz, EventSet = EventSet, SiteTable = SiteTable)
 ```
 
 
