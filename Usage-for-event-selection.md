@@ -10,7 +10,7 @@ For a typical linear regression, it is usually expressed by
 
 ![f1]
 
-where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. In linear regression, usually, we seek the best weight ![beta] for each predictor to minimize the sum of squared errors. 
+where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. The length of ![beta] is the same as the number of columns (or predictors) in _X_. In linear regression, usually, we seek the best weight ![beta] for each predictor to minimize the sum of squared errors. 
 
 For event selection, we convert the target regional multi-IMs hazard curves (and magnitude/distance hazard distributions if they need to be preserved as well) into a long column vector for _y_, and then put the corresponding hazard curves from each considered event as a column vector in _X_. Since we need to select subset events and then find the best coefficients, the linear regression would not work. LASSO is a regularized regression that has the variable selection feature and meets our needs perfectly! LASSO also seeks the best weight ![beta] for each predictor like linear regression. The difference is that it has an additional constraint that the sum of absolute ![beta] is less than a number, 
 
