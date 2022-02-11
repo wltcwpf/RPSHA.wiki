@@ -1,4 +1,4 @@
-This section first briefly describes our proposed method for event selection and then uses three examples to illustrate the utilization of the _**RPSHA**_ package to conduct event selection. The three examples describe three usage cases where users need to prepare different types of input files.
+This section first briefly describes our proposed method for event selection and then uses three examples to illustrate the utilization of the _**RPSHA**_ package to conduct event selection. The three examples describe three different usage cases where users need to prepare different types of input files.
 
 
 ## Basics of methodology 
