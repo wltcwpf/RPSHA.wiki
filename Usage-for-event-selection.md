@@ -8,11 +8,11 @@ We model event selection differently and convert it to a regression problem. And
 
 For a typical regression, it is usually expressed by
 
-_y_ = _X_![f1]
+![f1]
 
 where _y_
 
-[f1]:https://chart.apis.google.com/chart?cht=tx&chl=\beta%2B\varepsilon
+[f1]:https://chart.apis.google.com/chart?cht=tx&chl=y=X\beta%2B\varepsilon
 
 
 
