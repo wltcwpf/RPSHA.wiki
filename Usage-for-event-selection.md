@@ -2,23 +2,27 @@ This section first briefly describes our proposed method for event selection and
 
 
 ### Basics of methodology 
-The event selection is a typical variable selection (or reduction) problem, where the variables (or predictors) are considered events. [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) proposed a mixed-integer linear optimization method for event selection. The only issue with the method is that it is not computationally efficient. It could take up to hours to select a manageable number of events from thousands of considered events for a region with 169 sites and six return periods and only one single intensity measure (IM). The running time would be a big bottleneck for a larger region, multi-IMs (select events to match multi-IMs simultaneously), and with more constraints (e.g., the selected events should also preserve the original magnitude and/or distance hazard distributions, etc.). 
-
+The event selection is a typical variable selection (or reduction) problem, where the variables (or predictors) are considered events. [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) proposed a mixed-integer linear optimization method for event selection. The only issue with the method is that it is not computationally efficient. It could take up to hours to select a manageable number of events from a few thousand considered events for a region with 169 sites and six return periods and only one single intensity measure (IM). The running time would be a big bottleneck for a larger region, multi-IMs (select events to match multi-IMs simultaneously), and with more constraints (e.g., the selected events should also preserve the original magnitude and/or distance hazard distributions, etc.). Alternatively, we propose a new more efficient method for event selection. 
+ 
 We model event selection differently and convert it to a linear regression problem. And then we propose to use [LASSO](https://www.jstor.org/stable/2346178) (Least Absolute Shrinkage and Selection Operator) to more efficiently select subset events. 
 
 For a typical linear regression, it is usually expressed by
 
 ![f1]
 
-where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. In linear regression, usually, we seek the best weights ![beta] to minimize the sum of squared errors. 
+where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, ![beta] is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. In linear regression, usually, we seek the best weight ![beta] for each predictor to minimize the sum of squared errors. 
 
-For event selection, we convert the target regional multi-IMs hazard curves (and magnitude/distance hazard distributions if they need to be preserved as well) into a long column vector for _y_, and then put the corresponding hazard curves from each considered event as a column vector in _X_. Since we need to select subset events not fin
+For event selection, we convert the target regional multi-IMs hazard curves (and magnitude/distance hazard distributions if they need to be preserved as well) into a long column vector for _y_, and then put the corresponding hazard curves from each considered event as a column vector in _X_. Since we need to select subset events and then find the best coefficients, the linear regression would not work. LASSO is a regularized regression that has the variable selection feature and meets our needs perfectly! LASSO also seeks the best weight ![beta] for each predictor like linear regression. The difference is that it has an additional constraint that the sum of absolute ![beta] is less than a number, 
+
+![f2]
+
 
 Our goal is then to solve for ![beta]. T
 
 [f1]:https://chart.apis.google.com/chart?cht=tx&chl=y=X\beta%2B\varepsilon
 [beta]:https://chart.apis.google.com/chart?cht=tx&chl=\beta
 [eps]:https://chart.apis.google.com/chart?cht=tx&chl=\varepsilon
+[f2]:https://chart.apis.google.com/chart?cht=tx&chl=\sum|\beta|%3C\alpha
 
 
 
