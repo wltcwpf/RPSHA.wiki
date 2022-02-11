@@ -12,6 +12,31 @@ Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 
 ```
 
 #### ```event_haz_calc()```
+This function calculates the hazard curve (annual exceedance rate curve) at a site for a given event. **Only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is available so far in the package, so the hazard curve is only based on BSSA14 model.**
+
+Example code to run this function:
+```r
+# read event set and site list for some example events and sites
+EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
+SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/SiteTable.csv')
+# get the first event and the first site as an example
+Mag <- EventSet$Magnitude[1]
+AnnualOccurrenceRate <- EventSet$AnnualOccurrenceRate[1]
+Fault_type <- ifelse(EventSet$Fault_type[1] == 'R', 3, ifelse(EventSet$Fault_type[1] == 'N', 2, ifelse(EventSet$Fault_type[1] == 'SS', 1, 0)))
+region <- 1
+Rjb <- EventSet[1, 5] # the Rjb distance between the first event and the first site
+Vs30 <- SiteTable $Vs30[1]
+z1 <- SiteTable$z1[1]
+# define periods
+periods <- c(-1, 0) # for PGV and PGA
+# define the IM levels
+IM_PGV <- c(0.01, 0.173, 0.305, 5.26, 51.3, 284)
+IM_PGA <- c(0.0025, 0.038, 0.128, 0.649, 2.19, 7.38)
+IM_mat <- rbind(IM_PGV, IM_PGA)
+# run event hazard calculation
+res <- event_haz_calc(Mag = Mag, AORate= AnnualOccurrenceRate , Fault_type = Fault_type, region = 1, periods = periods, IM_mat = IM_mat , Rjb = Rjb, Vs30 = Vs30, z1 = z1)
+res
+```
 
 
 #### ```event_selection()```
