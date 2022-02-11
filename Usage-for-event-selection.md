@@ -59,7 +59,7 @@ res$mse
 
 
 ### Usage case 2 (users specify _y_ but not _X_)
-In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. 
+In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. **Note, only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is coded so far in the package, so the construction only considers this single ground motion model.**
 #### Input files
 **1**, target hazard file for _y_
 
