@@ -1,7 +1,7 @@
 This section first briefly describes our proposed method for event selection and then uses three examples to illustrate the utilization of the _**RPSHA**_ package to conduct event selection. The three examples describe three usage cases where users need to prepare different types of input files.
 
 
-### Basics of methodology 
+## Basics of methodology 
 The event selection is a typical variable selection (or reduction) problem, where the variables (or predictors) are considered events. [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) proposed a mixed-integer linear optimization method for event selection. The only issue with the method is that it is not computationally efficient. It could take up to hours to select a manageable number of events from a few thousand considered events for a region with 169 sites and six return periods and only one single intensity measure (IM). The running time would be a big bottleneck for a larger region, multi-IMs (select events to match multi-IMs simultaneously), and with more constraints (e.g., the selected events should also preserve the original magnitude and/or distance hazard distributions, etc.). Alternatively, we propose a new more efficient method for event selection. 
  
 We model event selection differently and convert it to a linear regression problem. And then we propose to use [LASSO](https://www.jstor.org/stable/2346178) (Least Absolute Shrinkage and Selection Operator) to more efficiently select subset events. 
@@ -31,7 +31,7 @@ Therefore, the event selection becomes quite simple: prepare _y_ and _X_ and the
 
 
 
-
+## Usage cases
 
 ### Usage case 1 (users specify _y_ and _X_)
 In this case, we assume that users don't consider magnitude/distance hazard distribution but only want to recover the target hazards. We also assume that the users calculate _y_ (the target hazards for the region) and _X_ (the hazard matrix produced by the considered event set) externally and only would like to use the package for event selection. 
