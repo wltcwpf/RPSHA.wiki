@@ -1,18 +1,11 @@
 This section talks about a few useful utility functions. 
 
-#### ```Haz_calc()```
-This function conducts PSHA using UCERF3 source models at a given site. (Use ```?Haz_calc``` command in R to check out the detailed function help page). 
+#### ```event_selection()```
+This function takes the inputs of developed target hazard _y_ and hazard matrix produced by each considered event _X_ and implements LASSO regression to conduct event selection. (Use ```?event_selection``` command in R to check out the detailed function help page). Please check out [Usage](https://github.com/wltcwpf/RPSHA/wiki/Usage-for-event-selection) page for examples. 
 
-Example code to run this function:
-```r
-# run PSHA at a given site for three IMs at the default IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
-Haz_calc(slat = 36.1, slon = -118.1, Vs30 = 350, z1 = -999, periods = c(-1, 0.01, 5), output_dir = '~/Desktop/RPSHA')
-# run PSHA at a given site for three IMs at the user-defined IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
-Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 5), IM_mat = rbind(c(0.001, 0.0016), c(0.001, 0.0016), c(0.001, 0.0016)), site_name = 'Site2', output_dir = '~/Desktop/RPSHA')
-```
 
 #### ```event_haz_calc()```
-This function calculates the hazard curve (annual exceedance rate curve) at a site for a given event. **Only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is available so far in the package, so the hazard curve is only based on BSSA14 model.**
+This function calculates the hazard curve (annual exceedance rate curve) at a site for a given event. (Use ```?event_haz_calc``` command in R to check out the detailed function help page). **Only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is available so far in the package, so the hazard curve is only based on BSSA14 model.**
 
 Example code to run this function:
 ```r
@@ -38,23 +31,19 @@ res <- event_haz_calc(Mag = Mag, AORate= AnnualOccurrenceRate , Fault_type = Fau
 res
 ```
 
-
-#### ```event_selection()```
-This function takes the inputs of developed target hazard _y_ and hazard matrix produced by each considered event _X_ and implements LASSO regression to conduct event selection. (Use ```?event_selection``` command in R to check out the detailed function help page). Please check out [Usage](https://github.com/wltcwpf/RPSHA/wiki/Usage-for-event-selection) page for examples. 
-
-#### ```Deagg_to_MR_Hazd()```
-This function calculates magnitude/distance hazard distribution from a deaggregation result dataframe. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
+#### ```events_hazmat_calc()```
+This function reads three dataframes, Y_haz, EventSet, and SiteTable, to construct the hazard matrix _X_. The function calls the fundamental function ```event_haz_calc``` internally. (Use ```?events_hazmat_calc``` command in R to check out the detailed function help page). **Only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is available so far in the package, so the hazard curve is only based on BSSA14 model.**
 
 Example code to run this function:
 ```r
-# read deaggregation result from an example CSV file
-Deagg_df <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
-# run calculation
-MR_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df) # for both magnitude and distance hazard distributions
-head(MR_Hazd)
-M_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df, R_distance = NULL) # for only magnitude hazard distribution
-head(M_Hazd)
+# read y_haz, event set and site list from cloud
+y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Haz.csv')
+EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/EventSet.csv')
+SiteTable <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/SiteTable.csv')
+# construct X hazard matrix
+X_mat <- events_hazmat_calc(Y_haz = y_haz, EvnetSet = EvnetSet, SiteTable = SiteTable)
 ```
+
 
 #### ```Event_to_MR_Hazd()```
 This function calculates magnitude/distance hazard distribution for a given event. (Use ```?Event_to_MR_Hazd``` command in R to check out the detailed function help page). 
@@ -85,4 +74,28 @@ event_R_Hazd <- Event_to_MR_Hazd(MR_Hazd = R_Hazd, Mag = Mag, AnnualOccurrenceRa
 head(event_R_Hazd)
 ```
 
+#### ```Deagg_to_MR_Hazd()```
+This function calculates magnitude/distance hazard distribution from a deaggregation result dataframe. (Use ```?Deagg_to_MR_Hazd``` command in R to check out the detailed function help page). 
 
+Example code to run this function:
+```r
+# read deaggregation result from an example CSV file
+Deagg_df <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Deagg.csv')
+# run calculation
+MR_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df) # for both magnitude and distance hazard distributions
+head(MR_Hazd)
+M_Hazd <- Deagg_to_MR_Hazd(Deagg_df = Deagg_df, R_distance = NULL) # for only magnitude hazard distribution
+head(M_Hazd)
+```
+
+
+#### ```Haz_calc()```
+This function conducts PSHA using UCERF3 source models at a given site. (Use ```?Haz_calc``` command in R to check out the detailed function help page). 
+
+Example code to run this function:
+```r
+# run PSHA at a given site for three IMs at the default IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
+Haz_calc(slat = 36.1, slon = -118.1, Vs30 = 350, z1 = -999, periods = c(-1, 0.01, 5), output_dir = '~/Desktop/RPSHA')
+# run PSHA at a given site for three IMs at the user-defined IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
+Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 5), IM_mat = rbind(c(0.001, 0.0016), c(0.001, 0.0016), c(0.001, 0.0016)), site_name = 'Site2', output_dir = '~/Desktop/RPSHA')
+```
