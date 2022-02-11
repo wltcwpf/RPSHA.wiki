@@ -59,7 +59,7 @@ res$mse
 
 
 ### Usage case 2 (users specify _y_ but not _X_)
-In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. **Note, only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is coded so far in the package, so the construction only considers this single ground motion model.**
+In this case, the magnitude/distance hazard distributions are not considered either. However, we assume that the users only provide _y_ (the target hazards for the region) not _X_ (the hazard matrix produced by the considered event set). So users would need to run some functions from the package to construct _X_ before running the routine for event selection. Users would need to provide a file storing all considered events and a file storing the site's information (e.g., Vs30, z1, etc.) and then run the function ```events_hazmat_calc()``` (or more fundamental function ```event_haz_calc()``` for one event) to calculate the hazard (annual exceedance rate) and construct the _X_ matrix. **Note, only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is coded so far in the package, so the construction of hazard curves for each event only considers this single ground motion model.**
 #### Input files
 **1**, target hazard file for _y_
 
@@ -88,7 +88,7 @@ res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]),
 
 
 ### Usage case 3 (users specify _y_ and disaggregations but not _X_)
-In this case, users would like to preserve the magnitude/distance hazard distributions and recover the hazards when selecting subset events. Then a few additional codes and files are needed to construct the magnitude/distance hazard distributions. Since the magnitude/distance hazard distributions are in a similar manner as disaggregation, thus, the disaggregation results are necessary.
+In this case, users would like to preserve the magnitude/distance hazard distributions and recover the hazards when selecting subset events. Then a few additional codes and files are needed to construct the magnitude/distance hazard distributions. Since the magnitude/distance hazard distributions are in a similar manner as disaggregation, thus, the disaggregation results are necessary. **Note, only [BSSA14](https://doi.org/10.1193/070113EQS184M) ground motion model is coded so far in the package, so the construction of hazard curves for each event only considers this single ground motion model.**
 #### Input files
 **1**, target hazard file for _y_
 
