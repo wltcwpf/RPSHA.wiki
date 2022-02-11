@@ -7,6 +7,7 @@ The event selection is a typical variable selection (or reduction) problem, wher
 We model event selection differently and convert it to a regression problem. And then we propose to use [LASSO](https://www.jstor.org/stable/2346178) (Least Absolute Shrinkage and Selection Operator) to more efficiently select subset events. 
 
 For a typical regression, it is usually expressed by
+
 ![f1]
 
 
