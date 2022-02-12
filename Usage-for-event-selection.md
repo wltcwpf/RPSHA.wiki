@@ -66,7 +66,7 @@ y_haz <- read.csv('https://docs.google.com/uc?id=1e2PkBTZrbLrrdn8jD4Ie6U5PA-Jtaw
 X_haz <- read.csv(path_to_X_haz.csv) 
 
 # run event selection
-res <- event_selection(Y = as.matrix(y_haz[y_haz$IM_type=='PGV', 4]), X = as.matrix(X_haz[X_haz$IM_type=='PGV',-c(1:3)]), target_num = 100) # select 100 events out of 6879 considered events
+res <- event_selection(Y = as.matrix(1/y_haz[y_haz$IM_type=='PGV', 2]), X = as.matrix(X_haz[X_haz$IM_type=='PGV',-c(1:3)]), target_num = 100) # select 100 events out of 6879 considered events
 # the indices of selected events
 which(res$betas > 0)
 # the logarithmic MSE (mean squared errors) across all IM types, levels, and sites. A smaller MSE indicates smaller error and better recover.
