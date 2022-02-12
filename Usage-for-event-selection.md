@@ -54,7 +54,7 @@ res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]),
 # the indices of selected events
 which(res$betas > 0)
 # the logarithmic MSE (mean squared errors) across all IM types, levels, and sites. A smaller MSE indicates smaller error and better recover.
-res$mse
+res$m_abs_log_rediff
 ```
 
 Another example (being used to compare with the performance of [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) method) is shown below: 
@@ -70,7 +70,7 @@ res <- event_selection(Y = as.matrix(y_haz[y_haz$IM_type=='PGV', 4]), X = as.mat
 # the indices of selected events
 which(res$betas > 0)
 # the logarithmic MSE (mean squared errors) across all IM types, levels, and sites. A smaller MSE indicates smaller error and better recover.
-res$mse
+res$m_abs_log_rediff
 ```
 
 
