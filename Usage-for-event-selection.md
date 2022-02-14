@@ -32,7 +32,7 @@ Therefore, the event selection becomes quite simple: prepare _y_ and _X_ and the
 [eps]:https://chart.apis.google.com/chart?cht=tx&chl=\varepsilon
 [f2]:https://chart.apis.google.com/chart?cht=tx&chl=\sum|\beta|%3C\alpha
 [f3]:https://chart.apis.google.com/chart?cht=tx&chl=\beta\geq0
-[f4]:https://chart.apis.google.com/chart?cht=tx&chl=|y-X\beta|_2^2%2B\alpha|\beta|_1
+[f4]:https://chart.apis.google.com/chart?cht=tx&chl=||y-X\beta||_2^2%2B\alpha||\beta||_1
 
 
 
