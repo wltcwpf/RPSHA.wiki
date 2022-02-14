@@ -16,7 +16,11 @@ For event selection, we convert the target regional multi-IMs hazard curves (and
 
 ![f2]
 
-where ![alpha] is a user-defined parameter. The selected events will have non-zero coefficients and the unselected events will have zero coefficients. Note a smaller ![alpha] will lead to more reduction and fewer selected events. The ![beta] is interpreted as an adjusted annual occurrence rate multiplier. Please note that the non-zero ![beta] from LASSO is not necessarily positive, however, physically a rate multiplier must be positive (there is no meaning for a negative annual occurrence rate for an event). Therefore, we add an additional constraint into LASSO, 
+where ![alpha] is a user-defined parameter. By applying the method of Lagrange multipliers, we would have the objective function as,
+
+![f4]
+
+The selected events will have non-zero coefficients and the unselected events will have zero coefficients. Note a smaller ![alpha] will lead to more reduction and fewer selected events. The ![beta] is interpreted as an adjusted annual occurrence rate multiplier. Please note that the non-zero ![beta] from LASSO is not necessarily positive, however, physically a rate multiplier must be positive (there is no meaning for a negative annual occurrence rate for an event). Therefore, we add an additional constraint into LASSO, 
 
 ![f3]
 
@@ -28,6 +32,7 @@ Therefore, the event selection becomes quite simple: prepare _y_ and _X_ and the
 [eps]:https://chart.apis.google.com/chart?cht=tx&chl=\varepsilon
 [f2]:https://chart.apis.google.com/chart?cht=tx&chl=\sum|\beta|%3C\alpha
 [f3]:https://chart.apis.google.com/chart?cht=tx&chl=\beta\geq0
+[f4]:https://chart.apis.google.com/chart?cht=tx&chl=||y-X\beta||_2^2%2B\alpha||\beta||_1
 
 
 
