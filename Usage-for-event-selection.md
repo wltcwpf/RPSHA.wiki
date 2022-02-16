@@ -55,11 +55,18 @@ y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_
 X_haz <- read.csv(path_to_X_haz.csv) 
 
 # run event selection
-res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]), target_num = 50) # select 50 events out of 6879 considered events
-# the indices of selected events
-which(res$betas > 0)
-# the logarithmic MSE (mean squared errors) across all IM types, levels, and sites. A smaller MSE indicates smaller error and better recover.
-res$m_abs_log_rediff
+res <- scenario_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)])) # a series of selected scenarios are returned 
+# plot error metrics versus number of selected scenarios to determine the "best" number of selected scenario
+par(mfrow = c(1, 3))
+plot(res$errors_mat[,1], res$errors_mat[,2], log = 'y', type = 'l',
+     xlab = 'Number of selected scenarios', ylab = 'Mean of squared logarithmic errors')
+plot(res$errors_mat[,1], res$errors_mat[,3], log = 'y', type = 'l',
+     xlab = 'Number of selected scenarios', ylab = 'Mean of absolute logarithmic relative errors')
+plot(res$errors_mat[,1], res$errors_mat[,4], log = 'y', type = 'l',
+     xlab = 'Number of selected scenarios', ylab = 'Mean of absolute arithmetic relative errors')
+
+# extract the adjusted rate multipliers for one set of selected scenarios
+res$betas[,41]
 ```
 
 Another example (being used to compare with the performance of [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) method) is shown below: 
@@ -71,11 +78,13 @@ y_haz <- read.csv('https://docs.google.com/uc?id=1e2PkBTZrbLrrdn8jD4Ie6U5PA-Jtaw
 X_haz <- read.csv(path_to_X_haz.csv) 
 
 # run event selection
-res <- event_selection(Y = as.matrix(1/y_haz[y_haz$IM_type=='PGV', 2]), X = as.matrix(X_haz[X_haz$IM_type=='PGV',-c(1:3)]), target_num = 100) # select 100 events out of 6879 considered events
-# the indices of selected events
-which(res$betas > 0)
-# the logarithmic MSE (mean squared errors) across all IM types, levels, and sites. A smaller MSE indicates smaller error and better recover.
-res$m_abs_log_rediff
+res <- scenario_selection(Y = as.matrix(1/y_haz[y_haz$IM_type=='PGV', 2]), X = as.matrix(X_haz[X_haz$IM_type=='PGV',-c(1:3)])) 
+
+# extract the adjusted rate multipliers for one set of selected scenarios
+betas  <- res$betas[,41]
+
+# find the indices of selected events
+which(betas > 0)
 ```
 
 
@@ -104,7 +113,7 @@ EventSet <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPS
 X_haz <- events_hazmat_calc(Y_haz = y_haz, EventSet = EventSet, SiteTable = SiteTable)
 
 # run event selection
-res <- event_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]), target_num = 50) # select 50 events out of 6879 considered events
+res <- scenario_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)])) 
 ```
 
 
@@ -161,7 +170,7 @@ for (i in 1:nrow(EventSet)) {
 X <- rbind(X_haz[,-c(1:3)], X_MR)
 
 # run event selection
-res <- event_selection(Y = as.matrix(y), X = as.matrix(X), target_num = 50) # select 50 events out of 6879 considered events
+res <- scenario_selection(Y = as.matrix(y), X = as.matrix(X)) 
 ```
 
 
