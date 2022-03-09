@@ -167,7 +167,7 @@ for (i in 1:nrow(EventSet)) {
                  names(running_percentages)[which(running_percentages == i)]))
   }
 }
-X <- rbind(X_haz[,-c(1:3)], X_MR)
+X <- rbind(as.matrix(X_haz[,-c(1:3)]), as.matrix(X_MR))
 
 # run event selection
 res <- scenario_selection(Y = as.matrix(y), X = as.matrix(X)) 
