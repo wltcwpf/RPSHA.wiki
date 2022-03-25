@@ -48,7 +48,7 @@ In this case, we assume that users don't consider magnitude/distance hazard dist
 Then they can simply run the following command: 
 ```r
 # y_haz has four columns: IM_type, IM_level, SiteName, and AnnualExceedanceRate
-y_haz <- read.csv('https://docs.google.com/uc?id=1NZwlaUMsntCC4sWdSBLc0-9ZhFLVy_E3&export=download') 
+y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Haz.csv')
 
 # X_haz has the first three columns (IM_type, IM_level, and SiteName) and is followed by 6876 columns (each column is the produced hazard by each considered event). 
 # you need to download the file from "https://drive.google.com/file/d/1b_vxrXVSW4h0u_hzcrLif6CvQthj2ZO1/view?usp=sharing" as it is too large to be allowed directly read from Google cloud
@@ -72,7 +72,7 @@ res$betas[,41]
 Another example (being used to compare with the performance of [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) method) is shown below: 
 ```r
 # read y and only get PGV
-y_haz <- read.csv('https://docs.google.com/uc?id=1e2PkBTZrbLrrdn8jD4Ie6U5PA-JtaweI&export=download') 
+y_haz <- read.csv('https://raw.githubusercontent.com/wltcwpf/Dataset/main/RPSHA/Y_Haz.csv')
 
 # read X. please download the file from "https://drive.google.com/file/d/1ZFtONOIUMjLGJgyNczfg-oiBW3ZlcobK/view?usp=sharing" as it is too large to be allowed directly read from Google cloud
 X_haz <- read.csv(path_to_X_haz.csv) 
