@@ -55,7 +55,7 @@ y_haz <- read.csv('https://docs.google.com/uc?id=1xPQYmBLL-C7WZJM_L777f4Mi-HCxy2
 X_haz <- read.csv(path_to_X_haz.csv) 
 
 # run event selection
-res <- scenario_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)]), min_rate_adj = 0) # a series of selected scenarios are returned 
+res <- scenario_selection(Y = as.matrix(y_haz[,4]), X = as.matrix(X_haz[,-c(1:3)])) # a series of selected scenarios are returned 
 # plot error metrics versus number of selected scenarios to determine the "best" number of selected scenario
 par(mfrow = c(1, 3))
 plot(res$errors_mat[,1], res$errors_mat[,2], log = 'y', type = 'l',
