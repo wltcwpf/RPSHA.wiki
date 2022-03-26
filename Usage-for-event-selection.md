@@ -66,7 +66,7 @@ plot(res$errors_mat[,1], res$errors_mat[,4], log = 'y', type = 'l',
      xlab = 'Number of selected scenarios', ylab = 'Mean of absolute arithmetic relative errors')
 
 # extract the adjusted rate multipliers for one set of selected scenarios
-res$betas[,102]
+res$betas[,95]
 ```
 
 Another example (being used to compare with the performance of [Han and Davidson (2012)](https://doi.org/10.1002/eqe.2179) method) is shown below: 
@@ -81,7 +81,7 @@ X_haz <- read.csv(path_to_X_haz.csv)
 res <- scenario_selection(Y = as.matrix(1/y_haz[y_haz$IM_type=='PGV', 2]), X = as.matrix(X_haz[X_haz$IM_type=='PGV',-c(1:3)])) 
 
 # extract the adjusted rate multipliers for one set of selected scenarios
-betas  <- res$betas[,95]
+betas  <- res$betas[,102]
 
 # find the indices of selected events
 which(betas > 0)
