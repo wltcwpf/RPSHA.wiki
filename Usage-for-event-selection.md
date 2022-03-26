@@ -51,7 +51,7 @@ Then they can simply run the following command:
 y_haz <- read.csv('https://docs.google.com/uc?id=1xPQYmBLL-C7WZJM_L777f4Mi-HCxy2Zy&export=download')
 
 # X_haz has the first three columns (IM_type, IM_level, and SiteName) and is followed by 5,650 columns (each column is the produced hazard by each considered event). 
-# you need to download the file from "https://drive.google.com/file/d/1b_vxrXVSW4h0u_hzcrLif6CvQthj2ZO1/view?usp=sharing" as it is too large to be allowed directly read from Google cloud
+# you need to download the file from "https://drive.google.com/file/d/1xhan3U1nDPd-BpWTdeFHgoYZQtS2ZUSf/view?usp=sharing" as it is too large to be allowed directly read from Google cloud
 X_haz <- read.csv(path_to_X_haz.csv) 
 
 # run event selection
