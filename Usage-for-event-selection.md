@@ -18,17 +18,16 @@ $\sum|\beta| \leq \alpha$
 
 where $\alpha$ is a user-defined parameter. By applying the method of Lagrange multipliers, we would have the objective function as,
 
-![f4]
+$argmin_{\beta}|$_y_ -_X_ $\beta|_2^2 + \alpha|\beta|_1$
 
 The selected events will have non-zero coefficients and the unselected events will have zero coefficients. Note a smaller ![alpha] will lead to more reduction and fewer selected events. The ![beta] is interpreted as an adjusted annual occurrence rate multiplier. Please note that the non-zero ![beta] from LASSO is not necessarily positive, however, physically a rate multiplier must be positive (there is no meaning for a negative annual occurrence rate for an event). Therefore, we add an additional constraint into LASSO, 
 
-![f3]
+$\beta \geq 0$
 
 Therefore, the event selection becomes quite simple: prepare _y_ and _X_ and then run the constrained LASSO. The next section will talk about different usage cases to implement LASSO to select subset events.
 
-[f2]:https://chart.apis.google.com/chart?cht=tx&chl=\sum|\beta|%3C\alpha
-[f3]:https://chart.apis.google.com/chart?cht=tx&chl=\beta\geq0
-[f4]:https://chart.apis.google.com/chart?cht=tx&chl=argmin_{\beta}|y-X\beta|_2^2%2B\alpha|\beta|_1
+
+[f4]:https://chart.apis.google.com/chart?cht=tx&chl=
 
 
 
