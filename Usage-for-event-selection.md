@@ -14,7 +14,7 @@ where _y_ is the response vector and _X_ is the predictor matrix. We can interpr
 
 For event selection, we convert the target regional multi-IMs hazard curves (and magnitude/distance hazard distributions if they need to be preserved as well) into a long column vector for _y_, and then convert the corresponding hazard curves from each considered event into a column vector in _X_. Since we need to find the best coefficients and more importantly select subset events, the linear regression would not work. LASSO is a regularized regression that has the variable selection feature and meets our needs perfectly! LASSO seeks the best weight $\beta$ for each predictor like linear regression and furthermore, it also constrains the sum of absolute $\beta$ to be less than a number to select events,
 
-$\sum|\beta| \lqt \alpha$
+$\sum|\beta| \leq \alpha$
 
 where $\alpha$ is a user-defined parameter. By applying the method of Lagrange multipliers, we would have the objective function as,
 
