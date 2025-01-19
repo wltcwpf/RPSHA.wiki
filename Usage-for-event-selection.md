@@ -8,7 +8,7 @@ We model event selection differently and convert it to a linear regression probl
 
 For a typical linear regression, it is usually expressed by
 
-_y_ = _X_ $\beta$ + $\epsilon$
+_y_ = _X_ $\beta$ + $\varepsilon$
 
 where _y_ is the response vector and _X_ is the predictor matrix. We can interpret that each column in _X_ is a prediction vector for the response by a single predictor, $\beta$ is the weight (or usually called coefficient) for each predictor, and ![eps] is the remaining error. The length of ![beta] is the same as the number of columns (or predictors) in _X_. In linear regression, we seek the best weight ![beta] for each predictor to minimize the sum of squared errors (or maximum likelihood).
 
