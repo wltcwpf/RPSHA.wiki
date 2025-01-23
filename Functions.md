@@ -102,13 +102,13 @@ Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 
 
 #### ```RrupRjb()```
 This function calculates rupture distance and Rjb distance for a given rectangle finite fault to the given sites. (Use ```?RrupRjb``` command in R to check out the detailed function help page). 
+
+This function implements an algorithm proposed by David Eberly (1999, http:\www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf). The document can be downloaded from here. [DistancePoint3Triangle3.pdf](https://github.com/user-attachments/files/18514265/DistancePoint3Triangle3.pdf)
+
 Example code to run this function:
 ```r
 RrupRjb(fflat1 = 35.74054, fflon1 = -117.74953, fflat2 = 35.81038, fflon2 = -117.76365, fdip = 50, topd = 0, width = 13, slon = -118.1, slat = 36.1)
 ```
 
-
-
-[DistancePoint3Triangle3.pdf](https://github.com/user-attachments/files/18514265/DistancePoint3Triangle3.pdf)
 
 
