@@ -99,3 +99,15 @@ Haz_calc(slat = 36.1, slon = -118.1, Vs30 = 350, z1 = -999, periods = c(-1, 0.01
 # run PSHA at a given site for three IMs at the user-defined IM levels, and the results are saved in the output_dir directory "~/Desktop/RPSHA"
 Haz_calc(slat = 36.5, slon = -119.5, Vs30 = 567, z1 = 1.5, periods = c(0.01, 1, 5), IM_mat = rbind(c(0.001, 0.0016), c(0.001, 0.0016), c(0.001, 0.0016)), site_name = 'Site2', output_dir = '~/Desktop/RPSHA')
 ```
+
+#### ```RrupRjb()```
+This function calculates rupture distance and Rjb distance for a given rectangle finite fault to the given sites. (Use ```?RrupRjb``` command in R to check out the detailed function help page). 
+Example code to run this function:
+```r
+RrupRjb(fflat1 = 35.74054, fflon1 = -117.74953, fflat2 = 35.81038, fflon2 = -117.76365, fdip = 50, topd = 0, width = 13, slon = -118.1, slat = 36.1)
+```
+
+
+
+
+
