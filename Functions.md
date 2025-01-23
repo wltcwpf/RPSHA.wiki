@@ -109,5 +109,6 @@ RrupRjb(fflat1 = 35.74054, fflon1 = -117.74953, fflat2 = 35.81038, fflon2 = -117
 
 
 
+[DistancePoint3Triangle3.pdf](https://github.com/user-attachments/files/18514265/DistancePoint3Triangle3.pdf)
 
 
